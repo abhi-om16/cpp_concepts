@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+class BankTransaction {
+private:
+    double amount;
+
+public:
+    BankTransaction(double amt = 0.0) {
+        amount = amt;
+    }
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+
+    BankTransaction operator - () {
+        BankTransaction temp;
+        temp.amount = -amount;
+        return temp;
+    }
+
+    void display() {
+        if (amount >= 0) {
+            cout << "Credit: ₹" << amount << endl; // Or use "\u20B9"
+        } else {
+            cout << "Debit: ₹" << amount << endl;
+        }
+    }
+};
+
+int main() {
+    cout << "-----TRANSACTION------\n";
+    BankTransaction bank;
+    cout << "Integer addition = " << bank.add(500, 200) << endl;
+    cout << "Float addition = " << bank.add(100.75, 499.25) << endl;
+
+    cout << "\nTransaction Reversal\n";
+    BankTransaction obj(1500.50);
+    cout << "Original = ";
+    obj.display();
+
+    BankTransaction obj1 = -obj; // Fixed: negated 'obj' instead of 'obj1'
+    cout << "Reversal = ";
+    obj1.display();              // Fixed: removed redundant class name
+
+    return 0;
+}
