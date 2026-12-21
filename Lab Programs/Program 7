@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class CoeffBase {
+    double alpha, beta;
+public:
+    CoeffBase(double a, double b) : alpha(a), beta(b) {
+        cout << "Base: " << alpha << ", " << beta << endl;
+    }
+    void showBase() { cout << "Alpha: " << alpha << "\nBeta: " << beta << endl; }
+};
+
+class CoeffModel : public CoeffBase {
+    double gamma;
+public:
+    CoeffModel(double a, double b, double g) : CoeffBase(a, b), gamma(g) {
+        cout << "Derived: " << gamma << endl;
+    }
+    void showAll() { showBase(); cout << "Gamma: " << gamma << endl; }
+};
+
+int main() {
+    double a, b, g;
+    cout << "Enter alpha, beta, gamma: ";
+    cin >> a >> b >> g;
+    CoeffModel obj(a, b, g);
+    obj.showAll();
+    return 0;
+}
