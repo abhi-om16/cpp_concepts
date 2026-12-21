@@ -1,0 +1,54 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Loan;
+
+class Customer {
+    string name;
+    double balance;
+    int score;
+public:
+    Customer(string n, double b, int s) : name(n), balance(b), score(s) {}
+    void display() {
+        cout << "Customer: " << name << "\nBalance : Rs." << fixed << setprecision(2) << balance
+             << "\nCredit  : " << score << " / 1000\n";
+    }
+    friend bool checkEligibility(Customer c, Loan l);
+};
+
+class Loan {
+    double minBal;
+    int minScore;
+public:
+    Loan(double mb = 50000, int ms = 750) : minBal(mb), minScore(ms) {}
+    void showCriteria() {
+        cout << "Eligibility Criteria -> Min Balance: Rs." << fixed << setprecision(2) << minBal
+             << ", Min Credit Score: " << minScore << "/1000\n\n";
+    }
+    friend bool checkEligibility(Customer c, Loan l);
+};
+
+bool checkEligibility(Customer c, Loan l) {
+    return (c.balance >= l.minBal && c.score >= l.minScore);
+}
+
+int main() {
+    string n;
+    double b;
+    int s;
+    cout << "Enter Name: ";
+    getline(cin, n);
+    cout << "Enter Balance and Credit Score: ";
+    cin >> b >> s;
+
+    Loan homeLoan;
+    Customer c1(n, b, s);
+
+    cout << "\n=== Loan Eligibility Evaluation System ===\n";
+    homeLoan.showCriteria();
+    c1.display();
+    cout << "Eligibility: " << (checkEligibility(c1, homeLoan) ? "Eligible" : "Not Eligible") << endl;
+
+    return 0;
+}
