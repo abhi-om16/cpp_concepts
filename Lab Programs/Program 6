@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class Adder {
+public:
+    Adder() { cout << "[Adder] Ready\n"; }
+    double add(double x, double y) { return x + y; }
+};
+
+class Subtractor {
+public:
+    Subtractor() { cout << "[Subtractor] Ready\n"; }
+    double sub(double x, double y) { return x - y; }
+};
+
+// Multiple Inheritance
+class Calculator : public Adder, public Subtractor {
+    double a, b;
+public:
+    Calculator(double x, double y) : a(x), b(y) {
+        cout << "[Calculator] Created with a=" << a << ", b=" << b << endl;
+    }
+
+    void perform() {
+        cout << "Sum: " << add(a, b) << endl;
+        cout << "Diff: " << sub(a, b) << endl;
+    }
+};
+
+int main() {
+    double x, y;
+    cout << "Enter two numbers: ";
+    cin >> x >> y;
+
+    Calculator calc(x, y);
+    calc.perform();
+
+    return 0;
+}
