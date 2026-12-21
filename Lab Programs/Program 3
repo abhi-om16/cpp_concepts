@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class Contact {
+    string name, phone, email;
+public:
+    // Parameterized constructor
+    Contact(string n, string p, string e) : name(n), phone(p), email(e) {
+        cout << "Created: " << name << endl;
+    }
+
+    // Copy constructor
+    Contact(const Contact &c) : name(c.name), phone(c.phone), email(c.email) {
+        cout << "Copied: " << name << endl;
+    }
+
+    // Destructor
+    ~Contact() {
+        cout << "Deleted: " << name << endl;
+    }
+
+    void display() {
+        cout << name << " | " << phone << " | " << email << endl;
+    }
+};
+
+int main() {
+    string n, p, e;
+    cout << "Enter Name, Phone, Email: ";
+    cin >> n >> p >> e;
+
+    Contact c1(n, p, e); // Original
+    Contact c2 = c1;     // Copy constructor called
+
+    c1.display();
+    c2.display();
+
+    return 0; // Destructors called automatically here
+}
