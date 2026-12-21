@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+class Student {
+    string name;
+    int roll;
+    float m1, m2, m3, total;
+
+public:
+    // Constructor to initialize values
+    Student(string n, int r, float a, float b, float c) {
+        name = n; roll = r;
+        m1 = a; m2 = b; m3 = c;
+    }
+
+    // Method to calculate and display report
+    void display() {
+        total = m1 + m2 + m3;
+        cout << "\n--- Report ---" << endl;
+        cout << "Name: " << name << "\nRoll: " << roll << endl;
+        cout << "Marks: " << m1 << ", " << m2 << ", " << m3 << endl;
+        cout << "Total: " << total << endl;
+    }
+};
+
+int main() {
+    string name;
+    int roll;
+    float m1, m2, m3;
+
+    cout << "Enter Name, Roll, and 3 Marks: ";
+    cin >> name >> roll >> m1 >> m2 >> m3;
+
+    Student s(name, roll, m1, m2, m3);
+    s.display();
+
+    return 0;
+}
