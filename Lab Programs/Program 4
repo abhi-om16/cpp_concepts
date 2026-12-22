@@ -1,8 +1,8 @@
 #include <iostream>
-#include <iomanip>
+#include <string>
 using namespace std;
 
-class Loan;
+class Loan; // Forward declaration
 
 class Customer {
     string name;
@@ -10,10 +10,6 @@ class Customer {
     int score;
 public:
     Customer(string n, double b, int s) : name(n), balance(b), score(s) {}
-    void display() {
-        cout << "Customer: " << name << "\nBalance : Rs." << fixed << setprecision(2) << balance
-             << "\nCredit  : " << score << " / 1000\n";
-    }
     friend bool checkEligibility(Customer c, Loan l);
 };
 
@@ -22,33 +18,29 @@ class Loan {
     int minScore;
 public:
     Loan(double mb = 50000, int ms = 750) : minBal(mb), minScore(ms) {}
-    void showCriteria() {
-        cout << "Eligibility Criteria -> Min Balance: Rs." << fixed << setprecision(2) << minBal
-             << ", Min Credit Score: " << minScore << "/1000\n\n";
-    }
     friend bool checkEligibility(Customer c, Loan l);
 };
 
+// Friend function accessing private data of both classes
 bool checkEligibility(Customer c, Loan l) {
     return (c.balance >= l.minBal && c.score >= l.minScore);
 }
 
 int main() {
-    string n;
-    double b;
-    int s;
-    cout << "Enter Name: ";
-    getline(cin, n);
-    cout << "Enter Balance and Credit Score: ";
-    cin >> b >> s;
+    string name;
+    double bal;
+    int score;
 
+    cout << "Enter Name, Balance, and Credit Score: ";
+    cin >> name >> bal >> score;
+
+    Customer c1(name, bal, score);
     Loan homeLoan;
-    Customer c1(n, b, s);
 
-    cout << "\n=== Loan Eligibility Evaluation System ===\n";
-    homeLoan.showCriteria();
-    c1.display();
-    cout << "Eligibility: " << (checkEligibility(c1, homeLoan) ? "Eligible" : "Not Eligible") << endl;
+    if (checkEligibility(c1, homeLoan))
+        cout << name << " is Eligible for the loan.\n";
+    else
+        cout << name << " is Not Eligible for the loan.\n";
 
     return 0;
 }
